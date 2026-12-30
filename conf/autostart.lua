@@ -4,7 +4,7 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 hl.on("hyprland.start", function()
   hl.exec_once("waybar")
-  hl.exec_once("hyprpaper")
+  hl.exec_once("hyprpaper -c ~/.config/hypr/conf/hyprpaper.conf")
   hl.exec_once("mako")
   hl.exec_once("hypridle")
   hl.exec_once("hyprglance -d")
