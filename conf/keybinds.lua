@@ -126,6 +126,10 @@ hl.bind(mod .. " + X", hl.dsp.submap("swap"))
 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- ── Waybar Bottom Widgets: Show (Super + Down/.) & Hide (Super + Shift + Down/.) ──
-hl.bind(mod .. " + period", hl.dsp.exec_cmd("pkill -SIGUSR2 waybar"))
-hl.bind(mod .. " + SHIFT + period", hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"))
+-- ── Waybar Bottom Widgets: Show (Super + .)
+hl.bind(mod .. " + period", hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"))
+
+--
+hl.bind("switch:on:Lid Switch", function()
+  hl.exec_cmd("pgrep -f hyprlock || hyprlock")
+end)

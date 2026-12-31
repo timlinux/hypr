@@ -21,9 +21,9 @@ hl.config({
   },
 
   decoration = {
-    rounding = 16,
-    active_opacity = 1.0,
-    inactive_opacity = 0.88,
+    rounding = 6,
+    active_opacity = 0.95, --will affect all windows
+    inactive_opacity = 0.5,
 
     wobble = {
       enabled = true,

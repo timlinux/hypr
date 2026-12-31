@@ -3,8 +3,13 @@ hl.workspace_rule({
   workspace = "special:gromit",
   gaps_in = 0,
   gaps_out = 0,
-  on_created_empty = "gromit-mpx -a",
 })
+
+hl.on("workspace.created", function(ws)
+  if ws.name == "special:gromit" and ws.is_empty then
+    hl.exec_cmd("gromit-mpx -a", { workspace = ws.addressable_name .. " silent" })
+  end
+end)
 
 hl.window_rule({
   name = "gromit-mpx",
